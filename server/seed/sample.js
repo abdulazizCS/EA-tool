@@ -1,0 +1,155 @@
+// Illustrative sample repository (a university-like government entity) so every
+// screen has something to show. Delete it from Admin > Settings > "Clear sample data".
+
+const c = (key, type, en, ar, attrs = {}, extra = {}) => ({ key, type, en, ar, attrs, ...extra });
+
+export const SAMPLE_COMPONENTS = [
+  // Strategy
+  c('g1', 'goal', 'Deliver fully digital, beneficiary-centric services', 'تقديم خدمات رقمية بالكامل محورها المستفيد', { source: 'dt_strategy', horizon: '2027-2031' }),
+  c('g2', 'goal', 'Raise spending efficiency of technology investments', 'رفع كفاءة الإنفاق على الاستثمارات التقنية', { source: 'ea_goals', horizon: '2027-2031' }),
+  c('g3', 'goal', 'Data-driven decision making', 'اتخاذ القرار المبني على البيانات', { source: 'entity_strategy', horizon: '2027-2031' }),
+  c('k1', 'kpi', 'Share of fully digital services', 'نسبة الخدمات الرقمية بالكامل', { unit: '%', baseline: 62, target: 95, actual: 74, frequency: 'quarterly' }),
+  c('k2', 'kpi', 'Beneficiary satisfaction', 'رضا المستفيدين', { unit: '%', baseline: 70, target: 85, actual: 78, frequency: 'annual' }),
+  c('k3', 'kpi', 'Duplicate systems retired', 'الأنظمة المكررة المستبعدة', { unit: '#', baseline: 0, target: 12, actual: 5, frequency: 'annual' }),
+  // Business
+  c('o1', 'org_unit', 'Deanship of Admission & Registration', 'عمادة القبول والتسجيل', { unit_type: 'sector' }),
+  c('o2', 'org_unit', 'Deanship of Human Resources & Technology', 'عمادة الموارد البشرية والتقنية', { unit_type: 'sector' }),
+  c('o3', 'org_unit', 'Enterprise Architecture Department', 'إدارة البنية المؤسسية', { unit_type: 'department' }),
+  c('o4', 'org_unit', 'Finance Department', 'الإدارة المالية', { unit_type: 'department' }),
+  c('cp1', 'capability', 'Education & learning', 'التعليم والتعلم', { category: 'core', level: 'L1', maturity: '3' }),
+  c('cp2', 'capability', 'Student admission & registration', 'قبول وتسجيل الطلاب', { category: 'core', level: 'L2', maturity: '3' }),
+  c('cp3', 'capability', 'Scientific research', 'البحث العلمي', { category: 'core', level: 'L1', maturity: '2' }),
+  c('cp4', 'capability', 'Human capital', 'رأس المال البشري', { category: 'supporting_operational', level: 'L1', maturity: '3' }),
+  c('cp5', 'capability', 'Finance', 'الشؤون المالية', { category: 'supporting_operational', level: 'L1', maturity: '3' }),
+  c('cp6', 'capability', 'Digital transformation', 'التحول الرقمي', { category: 'supporting_enabling', level: 'L1', maturity: '3' }),
+  c('cp7', 'capability', 'Data management & governance', 'إدارة وحوكمة البيانات', { category: 'supporting_enabling', level: 'L1', maturity: '2' }),
+  c('cp8', 'capability', 'Cybersecurity', 'الأمن السيبراني', { category: 'supporting_enabling', level: 'L1', maturity: '3' }),
+  c('s1', 'service', 'Undergraduate admission', 'القبول في مرحلة البكالوريوس', { beneficiary_type: 'individuals', digitization: 'full', sla_days: 14, annual_volume: 45000 }),
+  c('s2', 'service', 'Academic transcript issuance', 'إصدار السجل الأكاديمي', { beneficiary_type: 'individuals', digitization: 'partial', sla_days: 3, annual_volume: 18000 }),
+  c('s3', 'service', 'Course registration', 'تسجيل المقررات', { beneficiary_type: 'individuals', digitization: 'full', sla_days: 1, annual_volume: 120000 }),
+  c('s4', 'service', 'Faculty transfer request', 'طلب نقل عضو هيئة تدريس', { beneficiary_type: 'internal', digitization: 'manual', sla_days: 30, annual_volume: 300 }),
+  c('s5', 'service', 'New system / platform request', 'طلب نظام أو منصة رقمية', { beneficiary_type: 'internal', digitization: 'partial', sla_days: 21, annual_volume: 85 }),
+  c('pr1', 'process', 'Review admission applications', 'دراسة طلبات القبول', { process_level: 'L3', automation: 'partial', bpmn_ref: 'BPMN-ADM-01' }),
+  c('pr2', 'process', 'Issue transcript', 'إصدار السجل الأكاديمي', { process_level: 'L3', automation: 'partial' }),
+  c('pr3', 'process', 'Study system request across EA domains', 'دراسة طلب النظام عبر مجالات البنية المؤسسية', { process_level: 'L3', automation: 'partial', bpmn_ref: 'BPMN-EA-03' }),
+  c('pl1', 'policy', 'EA adoption & governance policy', 'سياسة تبني ممارسة البنية المؤسسية وحوكمتها', { issuer: 'University council', effective_date: '2026-03-01' }),
+  c('pl2', 'policy', 'Personal Data Protection Law', 'نظام حماية البيانات الشخصية', { issuer: 'SDAIA' }),
+  // Beneficiary experience
+  c('b1', 'beneficiary', 'Prospective student', 'الطالب المتقدم', { segment: 'external' }),
+  c('b2', 'beneficiary', 'Enrolled student', 'الطالب المنتظم', { segment: 'external' }),
+  c('b3', 'beneficiary', 'Faculty member', 'عضو هيئة التدريس', { segment: 'internal' }),
+  c('ps1', 'persona', 'Sara - high school graduate', 'سارة - خريجة ثانوية', { needs: 'Clear admission requirements, fast decision, mobile-first', pain_points: 'Repeated document uploads' }),
+  c('j1', 'journey', 'Admission & enrollment journey', 'رحلة القبول والتسجيل', { life_event: 'University education', stages: 'Discover → Apply → Accept → Enroll', satisfaction: 76 }),
+  c('ch1', 'channel', 'University web portal', 'البوابة الإلكترونية للجامعة', { channel_type: 'web' }),
+  c('ch2', 'channel', 'Student mobile app', 'تطبيق الطالب', { channel_type: 'mobile' }),
+  // Applications
+  c('a1', 'application', 'Student Information System', 'نظام معلومات الطلاب', { rm_layer: 'core', deployment: 'on_prem', criticality: 'high', time: 'invest', sourcing: 'cots', users: 52000, annual_cost: 2400000 }),
+  c('a2', 'application', 'Learning Management System', 'نظام إدارة التعلم', { rm_layer: 'core', deployment: 'saas', criticality: 'high', time: 'invest', sourcing: 'cots', users: 48000, annual_cost: 1100000 }),
+  c('a3', 'application', 'ERP - Human Resources', 'نظام الموارد البشرية', { rm_layer: 'support', deployment: 'on_prem', criticality: 'high', time: 'migrate', sourcing: 'cots', users: 6500, annual_cost: 1800000 }),
+  c('a4', 'application', 'ERP - Finance', 'النظام المالي', { rm_layer: 'support', deployment: 'on_prem', criticality: 'high', time: 'tolerate', sourcing: 'cots', users: 400, annual_cost: 950000 }),
+  c('a5', 'application', 'Unified portal', 'البوابة الموحدة', { rm_layer: 'access', deployment: 'cloud', criticality: 'high', time: 'invest', sourcing: 'in_house', users: 60000 }),
+  c('a6', 'application', 'Student mobile application', 'تطبيق الطالب للجوال', { rm_layer: 'access', deployment: 'cloud', criticality: 'medium', time: 'invest', sourcing: 'in_house', users: 35000 }),
+  c('a7', 'application', 'Integration platform (API gateway)', 'منصة التكامل (بوابة الواجهات البرمجية)', { rm_layer: 'integration', deployment: 'hybrid', criticality: 'high', time: 'invest' }),
+  c('a8', 'application', 'Data warehouse & BI', 'مستودع البيانات وذكاء الأعمال', { rm_layer: 'data', deployment: 'on_prem', criticality: 'medium', time: 'migrate' }),
+  c('a9', 'application', 'Identity & SSO', 'الهوية والدخول الموحد', { rm_layer: 'security', deployment: 'hybrid', criticality: 'high', time: 'invest' }),
+  c('a10', 'application', 'Legacy exams system', 'نظام الاختبارات القديم', { rm_layer: 'core', deployment: 'on_prem', criticality: 'low', time: 'eliminate', sourcing: 'in_house', users: 900, annual_cost: 300000 }, { lifecycle: 'phasing_out' }),
+  c('a11', 'application', 'Electronic correspondence', 'الاتصالات الإدارية الإلكترونية', { rm_layer: 'support', deployment: 'on_prem', criticality: 'medium', time: 'tolerate', sourcing: 'cots' }),
+  c('a12', 'application', 'EA repository tool', 'أداة مستودع البنية المؤسسية', { rm_layer: 'admin', deployment: 'cloud', criticality: 'medium', time: 'invest', sourcing: 'in_house' }, { state: 'target', lifecycle: 'planned' }),
+  c('i1', 'integration', 'GSB - national ID verification', 'قناة التكامل الحكومية - التحقق من الهوية', { pattern: 'gsb', frequency: 'realtime', external_party: 'National Information Center' }),
+  c('i2', 'integration', 'SIS ↔ LMS enrollment sync', 'مزامنة التسجيل بين نظام الطلاب ونظام التعلم', { pattern: 'api', frequency: 'realtime' }),
+  // Data
+  c('d1', 'data_entity', 'Student', 'الطالب', { classification: 'restricted', personal_data: 'yes', master_data: 'yes' }),
+  c('d2', 'data_entity', 'Course', 'المقرر', { classification: 'public', personal_data: 'no', master_data: 'yes' }),
+  c('d3', 'data_entity', 'Employee', 'الموظف', { classification: 'restricted', personal_data: 'yes', master_data: 'yes' }),
+  c('d4', 'data_entity', 'Financial transaction', 'العملية المالية', { classification: 'secret', personal_data: 'no' }),
+  c('ds1', 'data_store', 'SIS production database', 'قاعدة بيانات نظام الطلاب', { dbms: 'Oracle 19c', size_gb: 1800, backup: 'daily' }),
+  c('ds2', 'data_store', 'ERP database', 'قاعدة بيانات تخطيط الموارد', { dbms: 'Oracle 19c', size_gb: 950, backup: 'daily' }),
+  c('ds3', 'data_store', 'Data warehouse', 'مستودع البيانات', { dbms: 'PostgreSQL 15', size_gb: 4200, backup: 'weekly' }),
+  c('dp1', 'data_product', 'Executive admissions dashboard', 'لوحة مؤشرات القبول التنفيذية', { tool: 'Power BI', audience: 'Leadership' }),
+  // Technology
+  c('dc1', 'data_center', 'Main campus data center', 'مركز البيانات الرئيسي', { dc_type: 'on_prem', tier: 'Tier III' }),
+  c('dc2', 'data_center', 'Government cloud (DEEM)', 'السحابة الحكومية', { dc_type: 'gov_cloud', provider: 'DEEM' }),
+  c('sv1', 'server', 'SIS-APP-01', 'SIS-APP-01', { environment: 'prod', support_status: 'supported', virtualization: 'virtual', os: 'RHEL 9' }),
+  c('sv2', 'server', 'ERP-DB-01', 'ERP-DB-01', { environment: 'prod', support_status: 'out_of_support', virtualization: 'physical', os: 'Oracle Linux 6' }),
+  c('sv3', 'server', 'EXAM-LEGACY-01', 'EXAM-LEGACY-01', { environment: 'prod', support_status: 'out_of_support', virtualization: 'physical', os: 'Windows Server 2012' }),
+  c('pf1', 'platform', 'Oracle Database 19c', 'Oracle Database 19c', { rm_layer: 'infra_services', version: '19c', eos_date: '2029-04-30' }),
+  c('pf2', 'platform', 'Kubernetes cluster', 'عنقود Kubernetes', { rm_layer: 'compute', version: '1.30' }),
+  c('nw1', 'network', 'Core firewall cluster', 'عنقود الجدار الناري الرئيسي', { device_type: 'Next-gen firewall' }),
+  c('lc1', 'license', 'Database enterprise licenses', 'رخص قواعد البيانات المؤسسية', { expiry: '2027-06-30', seats: 32, annual_cost: 1300000 }),
+  // Security
+  c('sc1', 'security_service', 'Identity & access management', 'إدارة الهوية والوصول', { rm_layer: 'iam', tool: 'SSO + MFA' }),
+  c('sc2', 'security_service', 'Security operations center (SIEM)', 'مركز العمليات الأمنية', { rm_layer: 'secops', tool: 'SIEM' }),
+  c('sc3', 'security_service', 'Data loss prevention', 'منع تسرب البيانات', { rm_layer: 'data', tool: 'DLP' }, { state: 'target', lifecycle: 'planned' }),
+  c('ctl1', 'security_control', 'Multi-factor authentication for remote access', 'التحقق متعدد العوامل للوصول عن بعد', { framework: 'ecc', control_ref: '2-2-3-3', compliance: 'compliant' }),
+  c('ctl2', 'security_control', 'Classification and handling of data', 'تصنيف البيانات والتعامل معها', { framework: 'dcc', control_ref: '2-1-1', compliance: 'partial' }),
+];
+
+const r = (s, rel, t) => ({ s, rel, t });
+export const SAMPLE_RELATIONS = [
+  r('k1', 'measures', 'g1'), r('k2', 'measures', 'g1'), r('k3', 'measures', 'g2'),
+  r('cp1', 'realizes', 'g1'), r('cp6', 'realizes', 'g1'), r('cp6', 'realizes', 'g2'), r('cp7', 'realizes', 'g3'),
+  r('cp1', 'composed_of', 'cp2'),
+  r('s1', 'realizes', 'cp2'), r('s2', 'realizes', 'cp2'), r('s3', 'realizes', 'cp2'), r('s4', 'realizes', 'cp4'), r('s5', 'realizes', 'cp6'),
+  r('s1', 'delivered_via', 'ch1'), r('s1', 'delivered_via', 'ch2'), r('s2', 'delivered_via', 'ch1'), r('s3', 'delivered_via', 'ch2'),
+  r('pr1', 'realizes', 's1'), r('pr2', 'realizes', 's2'), r('pr3', 'realizes', 's5'),
+  r('o1', 'owns', 'cp2'), r('o1', 'owns', 's1'), r('o1', 'owns', 's2'), r('o1', 'owns', 'a1'), r('o2', 'owns', 'cp6'), r('o2', 'owns', 'a3'), r('o3', 'owns', 's5'), r('o3', 'owns', 'pr3'), r('o4', 'owns', 'a4'), r('o4', 'owns', 'cp5'),
+  r('o2', 'composed_of', 'o3'),
+  r('pl1', 'governs', 'pr3'), r('pl2', 'governs', 'd1'), r('pl2', 'governs', 'd3'),
+  r('b1', 'uses', 's1'), r('b1', 'uses', 'j1'), r('b2', 'uses', 's2'), r('b2', 'uses', 's3'), r('b3', 'uses', 's4'), r('b1', 'composed_of', 'ps1'),
+  r('j1', 'uses', 's1'), r('j1', 'uses', 's3'), r('j1', 'serves', 'ps1'),
+  r('ch1', 'uses', 'a5'), r('ch2', 'uses', 'a6'),
+  r('a1', 'supports', 'pr1'), r('a1', 'supports', 'pr2'), r('a1', 'supports', 's3'), r('a2', 'supports', 'cp1'), r('a3', 'supports', 'cp4'), r('a4', 'supports', 'cp5'), r('a10', 'supports', 'cp1'), r('a11', 'supports', 'pr3'), r('a12', 'supports', 'pr3'),
+  r('a5', 'flows_to', 'a1'), r('a6', 'flows_to', 'a1'), r('a1', 'flows_to', 'i2'), r('i2', 'flows_to', 'a2'), r('a1', 'flows_to', 'i1'), r('a1', 'flows_to', 'a8'), r('a3', 'flows_to', 'a8'), r('a4', 'flows_to', 'a8'), r('a7', 'flows_to', 'a1'),
+  r('a1', 'accesses', 'd1'), r('a1', 'accesses', 'd2'), r('a2', 'accesses', 'd2'), r('a3', 'accesses', 'd3'), r('a4', 'accesses', 'd4'), r('a8', 'accesses', 'ds3'),
+  r('d1', 'stored_in', 'ds1'), r('d2', 'stored_in', 'ds1'), r('d3', 'stored_in', 'ds2'), r('d4', 'stored_in', 'ds2'),
+  r('dp1', 'accesses', 'ds3'), r('dp1', 'supports', 'k1'),
+  r('a1', 'hosted_on', 'sv1'), r('a3', 'hosted_on', 'sv2'), r('a4', 'hosted_on', 'sv2'), r('a10', 'hosted_on', 'sv3'), r('a5', 'hosted_on', 'dc2'), r('a6', 'hosted_on', 'dc2'),
+  r('ds1', 'hosted_on', 'sv1'), r('ds2', 'hosted_on', 'sv2'), r('ds1', 'runs_on', 'pf1'), r('ds2', 'runs_on', 'pf1'), r('a5', 'runs_on', 'pf2'),
+  r('sv1', 'hosted_on', 'dc1'), r('sv2', 'hosted_on', 'dc1'), r('sv3', 'hosted_on', 'dc1'),
+  r('nw1', 'supports', 'dc1'), r('lc1', 'supports', 'pf1'),
+  r('sc1', 'protects', 'a1'), r('sc1', 'protects', 'a3'), r('sc1', 'protects', 'a5'), r('sc2', 'protects', 'sv1'), r('sc2', 'protects', 'sv2'), r('sc3', 'protects', 'd1'),
+  r('sc1', 'realizes', 'ctl1'), r('sc3', 'realizes', 'ctl2'),
+  r('a9', 'supports', 'cp8'),
+];
+
+export const SAMPLE_PRINCIPLE_LINKS = [
+  ['XA-01', 'j1'], ['XA-03', 'j1'], ['AP-06', 'a7'], ['DA-02', 'd1'], ['DA-01', 'i1'], ['TA-01', 'dc2'], ['SA-04', 'sc1'], ['SA-02', 'sc2'], ['TA-04', 'a10'], ['DA-03', 'ctl2'], ['BA-04', 'pr3'],
+];
+
+export const SAMPLE_REGISTERS = {
+  requirements: [
+    { code: 'REQ-001', title_ar: 'رقمنة خدمات الطلاب بالكامل وإتاحتها عبر الجوال', title_en: 'Fully digitize student services and offer them on mobile', source: 'dt_strategy', domain: 'BA', affected_domains: ['XA', 'AP', 'DA'], status: 'target_state', priority: 'high', owner: 'Chief architect' },
+    { code: 'REQ-002', title_ar: 'منع تكرار الأنظمة قبل اعتماد أي طلب جديد', title_en: 'Prevent duplicate systems before approving new requests', source: 'committee', domain: 'AP', affected_domains: ['AP', 'TA'], status: 'in_progress', priority: 'high' },
+    { code: 'REQ-003', title_ar: 'استبدال الخوادم خارج الدعم', title_en: 'Replace out-of-support servers', source: 'regulation', domain: 'TA', affected_domains: ['TA', 'SA'], status: 'planned', priority: 'high' },
+    { code: 'REQ-004', title_ar: 'تطبيق تصنيف البيانات وفق مكتب إدارة البيانات الوطنية', title_en: 'Apply NDMO data classification', source: 'regulation', domain: 'DA', affected_domains: ['DA', 'SA'], status: 'current_state', priority: 'medium' },
+    { code: 'REQ-005', title_ar: 'لوحات مؤشرات تنفيذية للقبول والتسجيل', title_en: 'Executive dashboards for admission & registration', source: 'stakeholder', domain: 'DA', affected_domains: ['DA', 'AP'], status: 'approved', priority: 'medium' },
+  ],
+  initiatives: [
+    { code: 'INI-001', title_ar: 'المستودع المركزي للبنية المؤسسية مع حصر الطبقات', title_en: 'Central EA repository with full layer inventory', kind: 'initiative', coverage: 'new', domains: ['BA', 'AP', 'DA', 'TA'], start_date: '2027-01-01', end_date: '2027-09-30', cost: 600000, progress: 15, status: 'approved', owner: 'EA Department' },
+    { code: 'INI-002', title_ar: 'رقمنة الخدمات الداخلية للموارد البشرية', title_en: 'Digitize internal HR services', kind: 'project', coverage: 'existing_partial', domains: ['BA', 'AP'], start_date: '2026-10-01', end_date: '2027-06-30', cost: 1500000, progress: 35, status: 'in_progress' },
+    { code: 'INI-003', title_ar: 'ترحيل الأنظمة إلى السحابة الحكومية', title_en: 'Migrate systems to the government cloud', kind: 'initiative', coverage: 'new', domains: ['TA', 'SA'], start_date: '2027-03-01', end_date: '2028-06-30', cost: 4200000, progress: 0, status: 'proposed' },
+    { code: 'INI-004', title_ar: 'منصة البيانات وذكاء الأعمال', title_en: 'Data & BI platform', kind: 'project', coverage: 'new', domains: ['DA', 'AP'], start_date: '2027-02-01', end_date: '2027-12-31', cost: 2100000, progress: 5, status: 'approved' },
+    { code: 'INI-005', title_ar: 'استبعاد نظام الاختبارات القديم', title_en: 'Retire legacy exams system', kind: 'project', coverage: 'existing_full', domains: ['AP', 'TA'], start_date: '2026-09-01', end_date: '2027-03-31', cost: 250000, progress: 60, status: 'in_progress' },
+  ],
+  gaps: [
+    { code: 'BA-G01', title_ar: 'التنفيذ اليدوي لخدمة نقل أعضاء هيئة التدريس', title_en: 'Manual execution of faculty transfer service', domain: 'BA', requirement_ref: 'REQ-001', current_state: 'Paper forms and email', target_state: 'End-to-end digital workflow in HR system', priority: 'high', affected_domains: ['AP', 'DA'], components_keys: ['s4', 'a3'], initiative_ref: 'INI-002', status: 'solution_approved' },
+    { code: 'AP-G01', title_ar: 'تكرار وظائف الاختبارات بين نظامين', title_en: 'Duplicate exam functionality across two systems', domain: 'AP', requirement_ref: 'REQ-002', priority: 'medium', affected_domains: ['TA'], components_keys: ['a10', 'a2'], initiative_ref: 'INI-005', status: 'in_progress' },
+    { code: 'TA-G01', title_ar: 'خوادم إنتاج خارج الدعم', title_en: 'Production servers out of support', domain: 'TA', requirement_ref: 'REQ-003', priority: 'high', affected_domains: ['SA'], components_keys: ['sv2', 'sv3'], initiative_ref: 'INI-003', status: 'solution_proposed' },
+    { code: 'DA-G01', title_ar: 'غياب لوحات مؤشرات موحدة لصناع القرار', title_en: 'No unified dashboards for decision makers', domain: 'DA', requirement_ref: 'REQ-005', priority: 'medium', affected_domains: ['AP'], components_keys: ['a8', 'dp1'], initiative_ref: 'INI-004', status: 'solution_approved' },
+    { code: 'SA-G01', title_ar: 'عدم تطبيق منع تسرب البيانات', title_en: 'Data loss prevention not implemented', domain: 'SA', requirement_ref: 'REQ-004', priority: 'high', affected_domains: ['DA'], components_keys: ['sc3', 'd1'], status: 'identified' },
+  ],
+  meetings: [
+    { code: 'MTG-017', title_ar: 'الاجتماع السابع عشر للجنة حوكمة البنية المؤسسية', title_en: '17th EA governance committee meeting', meeting_date: '2026-10-12', agenda: 'Systems requests; roadmap tracking' },
+    { code: 'MTG-018', title_ar: 'الاجتماع الثامن عشر للجنة حوكمة البنية المؤسسية', title_en: '18th EA governance committee meeting', meeting_date: '2026-11-16', agenda: 'Qiyas 2026 evidence; certification readiness' },
+  ],
+  recommendations: [
+    { code: 'REC-101', title_ar: 'التحقق من كتالوج الأنظمة قبل أي طلب نظام جديد', title_en: 'Check the systems catalog before any new system request', meeting_ref: 'MTG-017', owner: 'EA Department', due_date: '2026-11-30', status: 'done' },
+    { code: 'REC-102', title_ar: 'إعداد خطة لاستبدال الخوادم خارج الدعم', title_en: 'Prepare a plan to replace out-of-support servers', meeting_ref: 'MTG-017', owner: 'IT Infrastructure', due_date: '2026-12-31', status: 'in_progress' },
+    { code: 'REC-103', title_ar: 'استكمال متطلبات قياس 2026 وفق ملاحظات الهيئة', title_en: 'Complete Qiyas 2026 requirements per DGA notes', meeting_ref: 'MTG-018', owner: 'EA Department', due_date: '2026-12-15', status: 'open' },
+  ],
+  arch_requests: [
+    { code: 'AR-085', title_ar: 'طلب منصة موحدة لمصادر التعلم', title_en: 'Unified learning resources platform', request_type: 'new_system', requester: 'Deanship of E-Learning', received_date: '2026-09-02', components_keys: ['a2'], review_BA: 'compliant', review_XA: 'compliant', review_AP: 'conditional', review_DA: 'compliant', review_TA: 'compliant', review_SA: 'conditional', review_notes: 'Must integrate with LMS via the integration platform and SSO.', status: 'committee', meeting_ref: 'MTG-017' },
+    { code: 'AR-086', title_ar: 'طلب نظام للفعاليات والمؤتمرات', title_en: 'Events & conferences platform', request_type: 'new_system', requester: 'Public Relations', received_date: '2026-10-20', review_AP: 'non_compliant', review_notes: 'Existing portal module covers 80% of needs.', status: 'domain_review' },
+    { code: 'AR-087', title_ar: 'ربط نظام الطلاب مع منصة وطنية', title_en: 'Integrate SIS with a national platform', request_type: 'integration', requester: 'Deanship of Admission & Registration', received_date: '2026-11-10', components_keys: ['a1', 'i1'], status: 'submitted' },
+  ],
+};
