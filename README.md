@@ -1,4 +1,4 @@
-# EWAN · إيوان — Enterprise Architecture Management Tool
+# Bunyan · بُنيان — Enterprise Architecture Management Tool
 
 [English](#english) · [العربية](#العربية)
 
@@ -6,7 +6,7 @@
 
 ## English
 
-EWAN is a bilingual (Arabic / English) enterprise architecture (EA) management tool for Saudi government entities. It follows the **DGA National EA Methodology (NORA)** and its standards, and it is built on the EWAN v1.0 requirements and current market practice from EA tools such as LeanIX, Ardoq, BiZZdesign and Sparx.
+Bunyan is a bilingual (Arabic / English) enterprise architecture (EA) management tool for Saudi government entities. It follows the **DGA National EA Methodology (NORA)** and its standards, and it is built on the EWAN v1.0 requirements and current market practice from EA tools such as LeanIX, Ardoq, BiZZdesign and Sparx.
 
 The interface is fully translated. Arabic is the default and uses a right-to-left layout. One click in the top bar switches to English (left-to-right).
 
@@ -53,8 +53,8 @@ npm run seed:reset # delete the database and seed it again
 Docker:
 
 ```bash
-docker build -t ewan .
-docker run -p 3000:3000 -v ewan-data:/data -e ADMIN_PASSWORD='ChangeMe#2026' ewan
+docker build -t bunyan .
+docker run -p 3000:3000 -v bunyan-data:/data -e ADMIN_PASSWORD='ChangeMe#2026' bunyan
 ```
 
 ### Accounts
@@ -94,7 +94,7 @@ To add or change interface text, edit `client/src/lib/dict.js`. Each key holds `
 
 <div dir="rtl">
 
-إيوان أداة لإدارة البنية المؤسسية للجهات الحكومية، تعمل باللغتين العربية والإنجليزية. تتبع **المنهجية الوطنية للبنية المؤسسية (نورة)** الصادرة عن هيئة الحكومة الرقمية ومعاييرها، وبُنيت على متطلبات وثيقة إيوان الإصدار 1.0 وأفضل الممارسات في أدوات البنية المؤسسية المتوفرة في السوق.
+بُنيان أداة لإدارة البنية المؤسسية للجهات الحكومية، تعمل باللغتين العربية والإنجليزية. تتبع **المنهجية الوطنية للبنية المؤسسية (نورة)** الصادرة عن هيئة الحكومة الرقمية ومعاييرها، وبُنيت على متطلبات وثيقة إيوان الإصدار 1.0 وأفضل الممارسات في أدوات البنية المؤسسية المتوفرة في السوق.
 
 الواجهات مترجمة بالكامل، والعربية هي اللغة الافتراضية باتجاه من اليمين إلى اليسار، ويمكن التبديل إلى الإنجليزية بنقرة واحدة من الشريط العلوي.
 
@@ -141,8 +141,8 @@ npm run seed:reset # حذف قاعدة البيانات وتعبئتها من ج
 التشغيل عبر Docker:
 
 ```bash
-docker build -t ewan .
-docker run -p 3000:3000 -v ewan-data:/data -e ADMIN_PASSWORD='ChangeMe#2026' ewan
+docker build -t bunyan .
+docker run -p 3000:3000 -v bunyan-data:/data -e ADMIN_PASSWORD='ChangeMe#2026' bunyan
 ```
 
 ### الحسابات
