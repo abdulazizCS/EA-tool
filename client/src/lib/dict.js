@@ -2,7 +2,7 @@
 // Domain data (component types, options, principles, phases…) is bilingual in the data itself.
 export const DICT = {
   // ── App ─────────────────────────────────────────────
-  'app.name': ['Bunyan', 'بُنيان'],
+  'app.name': ['EA Tool', 'أداة البنية المؤسسية'],
   'app.tagline': ['Enterprise Architecture Management', 'منصة إدارة البنية المؤسسية'],
   'app.alignment': ['Aligned with the DGA National EA Methodology (NORA)', 'متوافقة مع المنهجية الوطنية للبنية المؤسسية (نورة) - هيئة الحكومة الرقمية'],
 

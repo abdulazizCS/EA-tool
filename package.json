@@ -1,5 +1,5 @@
 {
-  "name": "bunyan-ea-tool",
+  "name": "ea-tool",
   "version": "1.0.0",
   "description": "Bilingual (Arabic/English) Enterprise Architecture management tool aligned with the DGA National EA Methodology (NORA)",
   "private": true,
