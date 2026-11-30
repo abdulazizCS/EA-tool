@@ -28,7 +28,7 @@ function Gantt({ rows, gaps }) {
       <div className="gantt-head">
         <div className="gantt-label" />
         <div className="gantt-track">
-          {range.months.map((m, i) => <span key={i} style={{ insetInlineStart: `${pct(m)}%` }}>{fmt(m)}</span>)}
+          {range.months.filter((_, i, a) => i % Math.ceil(a.length / 12) === 0).map((m, i) => <span key={i} style={{ insetInlineStart: `${pct(m)}%` }}>{fmt(m)}</span>)}
         </div>
       </div>
       {items.map((r) => {

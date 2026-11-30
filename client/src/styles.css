@@ -132,7 +132,7 @@ code { font-family: ui-monospace, Menlo, Consolas, monospace; }
 [data-theme='dark'] .badge-bad { background: #3d1820; color: #fda4b4; } [data-theme='dark'] .badge-info { background: #172a4a; color: #9cc0ff; } [data-theme='dark'] .badge-purple { background: #2a1d4a; color: #c4b0ff; }
 .dbadge { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--dc); white-space: nowrap; }
 .dbadge i { width: 8px; height: 8px; border-radius: 3px; background: var(--dc); }
-.complink { color: var(--text); font-weight: 500; }
+.complink { color: var(--text); font-weight: 500; display: inline-flex; gap: 8px; align-items: baseline; }
 .swatch { width: 10px; height: 10px; border-radius: 3px; flex: none; }
 
 /* stats */
